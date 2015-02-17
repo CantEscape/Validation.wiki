@@ -2,6 +2,6 @@ For the moment CantEscape doesn't support accessing the validator's object throu
 
 `    <?php
 
-use CantEscape\Validator;
+    use CantEscape\Validator;
 
-$v = new Validator();`
+    $v = new Validator();`

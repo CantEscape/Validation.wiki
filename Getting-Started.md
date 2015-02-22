@@ -1,3 +1,10 @@
+##Install
+Installation with Composer is no doubt the quickest way to have everything running,
+```
+composer require cantescape/validation @dev
+```
+
+##Using CantEscape's Validator
 For the moment CantEscape doesn't support accessing the validator's object through a static member so for the time being instantiate an object of the validator
 
 ```php

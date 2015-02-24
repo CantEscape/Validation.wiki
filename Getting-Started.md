@@ -5,22 +5,18 @@ composer require cantescape/validation @dev
 ```
 
 ##Using CantEscape's Validator
-For the moment CantEscape doesn't support accessing the validator's object through a static member so for the time being instantiate an object of the validator
+The preferred way to use the validator is through a static call (example below) here's a simple example where we validate an email address that the user has provided us with, the "email" method will return true if the email address is valid and false if not
 
 ```php
-<?php
-
 use CantEscape\Validator;
 
-$v = new Validator();
+$email = "Joe@me.com";
+
+if (Validator::email($email)->is()) {
+    echo "Great! That email is perfecto.";
+} else {
+    echo "Give us a break";
+}
 ```
 
-Like with many other validators we have the ability to use method chaining to support multiple validation arguments
-
-for example,
-
-```php
-$v->email("Joe@me.com")->ip("74.80.103.11")->is();
-```
-
-is() is the terminating method which will evaluate the results of the previous arguments, there are three terminating methods available, is() - returns true if all validation passes, not() - returns true if all arguments fail their validation and debrief() - which returns detailed information about the outcome of each validation query.
+Of course you probably noticed the method is() that was chained onto the back of the email method, this is terminating method one of three, the other two are not() and debrief(). is() will confirm that the email is indeed valid and will return true if it is, not() will return true if the email is NOT valid and debrief() will give you all the detailed data on the validation for you to digest.
